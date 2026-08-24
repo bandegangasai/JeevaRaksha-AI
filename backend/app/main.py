@@ -5,9 +5,11 @@ AI-Powered Smart Accident Detection & Emergency Response System.
 
 from contextlib import asynccontextmanager
 import time
+import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .database import engine, Base, SessionLocal
@@ -70,7 +72,7 @@ async def add_process_time_header(request: Request, call_next):
 app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
 
-@app.get("/", tags=["System Information"])
+@app.get("/api/info", tags=["System Information"])
 def root_endpoint():
     """System information & health status."""
     return {
@@ -100,3 +102,33 @@ def health_check():
 @app.get("/api/health", tags=["System Information"])
 def api_health_check():
     return health_check()
+
+
+# Mount production frontend SPA if built
+frontend_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist"))
+assets_dir = os.path.join(frontend_dist, "assets")
+
+if os.path.exists(assets_dir):
+    app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+if os.path.exists(frontend_dist):
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        if (
+            full_path.startswith("api/")
+            or full_path.startswith("docs")
+            or full_path.startswith("redoc")
+            or full_path.startswith("openapi.json")
+            or full_path == "health"
+        ):
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
+        
+        file_path = os.path.join(frontend_dist, full_path)
+        if full_path and os.path.exists(file_path) and os.path.isfile(file_path):
+            return FileResponse(file_path)
+        
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
+else:
+    @app.get("/", tags=["System Information"])
+    def fallback_root():
+        return root_endpoint()

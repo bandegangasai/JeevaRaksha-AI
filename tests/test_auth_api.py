@@ -12,7 +12,10 @@ client = TestClient(app)
 def test_root_and_health_endpoints():
     res_root = client.get("/")
     assert res_root.status_code == 200
-    assert res_root.json()["name"] == "JeevaRaksha AI"
+
+    res_info = client.get("/api/info")
+    assert res_info.status_code == 200
+    assert res_info.json()["name"] == "JeevaRaksha AI"
 
     res_health = client.get("/health")
     assert res_health.status_code == 200
