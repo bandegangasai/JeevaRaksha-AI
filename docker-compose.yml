@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: jeevaraksha_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jeevaraksha_user
+      POSTGRES_PASSWORD: secure_jeevaraksha_password
+      POSTGRES_DB: jeevaraksha_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jeevaraksha_user -d jeevaraksha_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: jeevaraksha_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://jeevaraksha_user:secure_jeevaraksha_password@db:5432/jeevaraksha_db
+      SECRET_KEY: production-secure-random-jwt-key-jeevaraksha-2026
+      APP_ENV: production
+      DEBUG: "False"
+      SIMULATE_NOTIFICATIONS: "True"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # React Frontend Service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: jeevaraksha_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
