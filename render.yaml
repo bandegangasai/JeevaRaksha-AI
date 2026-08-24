@@ -1,14 +1,10 @@
 # ==============================================================================
-# JEEVARAKSHA AI — RENDER BLUEPRINT INFRASTRUCTURE AS CODE
+# JEEVARAKSHA AI — RENDER BLUEPRINT
 # ==============================================================================
-# Deploy to Render by connecting your GitHub repository (bandegangasai/JeevaRaksha-AI)
-# and selecting "New Blueprint Instance" or creating the Web Service.
-
 services:
-  # Unified Web Service (FastAPI + React Production SPA)
   - type: web
     name: jeevaraksha-ai
-    env: python
+    runtime: python
     region: oregon
     plan: free
     buildCommand: "pip install -r backend/requirements.txt && cd frontend && npm install && npm run build && cd .."
@@ -25,23 +21,5 @@ services:
         value: "True"
       - key: DATABASE_URL
         value: "sqlite:///./jeevaraksha_prod.db"
-      - key: NODE_TLS_REJECT_UNAUTHORIZED
-        value: "0"
-
-  # Optional Dedicated Frontend Static Site (if hosted separately)
-  - type: web
-    name: jeevaraksha-frontend
-    env: static
-    region: oregon
-    plan: free
-    buildCommand: "cd frontend && npm install && npm run build"
-    staticPublishPath: "./frontend/dist"
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        value: https://jeevaraksha-ai.onrender.com/api
       - key: NODE_TLS_REJECT_UNAUTHORIZED
         value: "0"
