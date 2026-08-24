@@ -16,6 +16,20 @@
 
 ---
 
+## 🌐 Live Production Application & Portals
+
+| Portal / Service | Direct Live Link | Credentials / Access |
+| :--- | :--- | :--- |
+| 🚀 **Live Production Application** | **[https://jeevaraksha-ai.onrender.com](https://jeevaraksha-ai.onrender.com)** | Public Access / 1-Click Demo Login |
+| 🛡️ **Admin & Safety Officer Portal** | **[https://jeevaraksha-ai.onrender.com](https://jeevaraksha-ai.onrender.com)** | `admin@jeevaraksha.ai` / `admin123` |
+| 🚨 **EOC Dispatcher Command Center** | **[https://jeevaraksha-ai.onrender.com](https://jeevaraksha-ai.onrender.com)** | `operator@jeevaraksha.ai` / `operator123` |
+| 👤 **Citizen Emergency SOS Portal** | **[https://jeevaraksha-ai.onrender.com](https://jeevaraksha-ai.onrender.com)** | `citizen@jeevaraksha.ai` / `citizen123` |
+| 📚 **Interactive Swagger API Docs** | **[https://jeevaraksha-ai.onrender.com/docs](https://jeevaraksha-ai.onrender.com/docs)** | Interactive OpenAPI testing console |
+| 📖 **ReDoc API Documentation** | **[https://jeevaraksha-ai.onrender.com/redoc](https://jeevaraksha-ai.onrender.com/redoc)** | REST API schema specifications |
+| 🩺 **System Health Probe** | **[https://jeevaraksha-ai.onrender.com/health](https://jeevaraksha-ai.onrender.com/health)** | Live server health monitoring JSON |
+
+---
+
 ## 📑 Table of Contents
 1. [Product Vision & Problem Statement](#-product-vision--problem-statement)
 2. [9-Stage Pipeline Architecture](#-9-stage-pipeline-architecture)
