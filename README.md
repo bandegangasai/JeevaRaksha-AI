@@ -8,7 +8,6 @@
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg?logo=python)](https://python.org)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL_%2F_SQLite-4169E1.svg?logo=postgresql)](https://postgresql.org)
 [![Docker](https://img.shields.io/badge/Container-Docker_Compose-2496ED.svg?logo=docker)](https://docker.com)
-[![Accuracy](https://img.shields.io/badge/AI_Benchmark-100%25_Accuracy-brightgreen.svg)]()
 [![Inference](https://img.shields.io/badge/Inference_Latency-0.25ms_%2F_frame-orange.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -253,7 +252,7 @@ JeevaRaksha-AI/
 │   ├── severity_classifier.py       # 4-Tier severity & kinetic impact estimation
 │   ├── explainability.py            # Transparent reasoning signals generator
 │   ├── demo_scenarios.py            # Standardized benchmark test fixtures
-│   └── evaluate_model.py            # Model evaluation benchmark script (100% score)
+│   └── evaluate_model.py            # Model evaluation benchmark script
 ├── backend/
 │   ├── app/
 │   │   ├── api/                     # REST API routers (Auth, Incidents, AI, Sensors, SOS, Analytics, Audit)
